@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fiche commerce · Vincentes</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.barre-fiche{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#e6efe9;border:1px solid var(--accent);border-radius:12px;padding:8px 8px 8px 12px;margin:12px 0}
+.barre-fiche span{min-width:0;overflow-wrap:anywhere;font-weight:700}
+.barre-fiche .btn{flex:none;padding:8px 12px;font-size:16px}
+#panneau{position:fixed;inset:0;z-index:60;background:var(--fond);overflow:auto;padding:16px}
+#panneau[hidden]{display:none}
+#panneau .interne{max-width:960px;margin:0 auto}
+.fiche-ligne{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:12px;margin-bottom:10px}
+.fiche-ligne.cour{border:2px solid var(--accent)}
+.fiche-ligne b{overflow-wrap:anywhere}
+.fiche-ligne small{display:block;color:var(--doux)}
+.fiche-ligne .boutons{margin-top:8px}
+.fiche-ligne .btn{padding:8px 14px;font-size:16px}
+details.carte>summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.sous{margin:16px 0 4px;font-weight:800;color:var(--accent)}
+.regles{font-size:14px;color:var(--doux)}
+.regles li{margin-bottom:4px}
+#fichiers{margin:16px 0 90px}
+</style>
+</head>
+<body class="pg fiche">
+<main class="contenu">
+<p class="aide" style="background:#fdeceb;border-radius:10px;padding:10px 12px"><b>Jamais de mot de passe dans cette fiche ni dans Slack.</b></p>
+<div class="barre-fiche"><span><span id="fiche-en-cours">Fiche en cours : Nouvelle fiche</span><br><small id="fiche-enregistree" style="font-weight:600">Pas encore enregistrée</small></span><button type="button" class="btn clair" id="mes-fiches">Mes fiches (0)</button></div>
+<h1>Fiche commerce · Vincentes</h1>
+<p class="aide" style="margin-top:-8px">Seuls le nom, la famille de métier et le téléphone sont obligatoires (*). Le reste se remplit quand on peut. La fiche s'enregistre toute seule sur cet appareil. / Only name, trade family and phone are required.</p>
+
+<form id="fiche" novalidate autocomplete="off">
+<div id="sections"></div>
+<p class="statut" id="statut" role="status" aria-live="polite"></p>
+</form>
+
+<div id="fichiers">
+  <p class="aide">Rien n'est envoyé automatiquement. Le fichier .json se range dans 01-fiche du Drive du commerce.</p>
+  <div class="boutons">
+    <button type="button" class="btn clair" id="telecharger-json">Télécharger (.json)</button>
+    <button type="button" class="btn clair" id="importer">Importer une fiche (.json)</button>
+  </div>
+  <input type="file" id="fichier-import" accept=".json,application/json" hidden>
+</div>
+</main>
+
+<div class="barre-actions">
+  <button type="button" class="btn" id="enregistrer">Enregistrer</button>
+  <button type="button" class="btn" id="partager">Partager la fiche</button>
+  <button type="button" class="btn sec" id="nouvelle">Nouvelle fiche</button>
+  <button type="button" class="btn sec" id="telecharger">Télécharger (.txt)</button>
+</div>
+<section id="panneau" hidden aria-label="Mes fiches"><div class="interne">
+  <h2>Mes fiches</h2>
+  <p class="aide">Les fiches restent sur cet appareil. Partage chaque fiche après la visite.</p>
+  <div class="boutons">
+    <button type="button" class="btn" id="p-nouvelle">+ Nouvelle fiche</button>
+    <button type="button" class="btn clair" id="p-importer">Importer (.json)</button>
+    <button type="button" class="btn clair" id="p-fermer">Fermer</button>
+  </div>
+  <p class="statut" id="p-statut" role="status" aria-live="polite"></p>
+  <div id="p-liste"></div>
+</div></section>
+<script src="fiche.js"></script>
+</body>
+</html>
