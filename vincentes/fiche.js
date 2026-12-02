@@ -73,9 +73,8 @@
       ['youtube', 'YouTube', 'text'], ['autre_compte', 'Autre compte / Other account', 'text']
     ] },
     { id: 'marque', titre: 'La marque / Brand', champs: [
+      ['note', 'Rapportez seulement le logo, le fichier d\'origine, dans 02-marque. Les couleurs et les polices, on les tire du logo et de vos images. / Bring only the logo (original file, in 02-marque). We derive the colours and fonts from it.'],
       ['logo', 'Logo / Logo', 'r', ['Fichier reçu', 'À récupérer', 'Pas de logo']],
-      ['couleurs', 'Couleurs (codes HEX) / Colours (HEX codes)', 'area'],
-      ['polices', 'Polices / Fonts', 'text'],
       ['ton', 'Ton (chaleureux, chic, festif, familial…) / Tone', 'text'],
       ['mots_utiliser', 'Mots à utiliser / Words to use', 'area'],
       ['mots_eviter', 'Mots ou sujets à éviter / Words or topics to avoid', 'area'],
