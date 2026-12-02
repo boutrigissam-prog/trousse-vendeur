@@ -88,6 +88,10 @@
       ['cta', 'Appel à l\'action / Call to action', 'r', ['Réserver', 'Venir', 'Commander', 'Appeler', 'Autre']],
       ['cta_lien', 'Lien de l\'appel à l\'action / Call-to-action link', 'text']
     ] },
+    { id: 'produits', titre: 'Produits phares / Top products', champs: [
+      ['note', '5 à 10 plats ou services, avec leur prix. Ils servent à écrire les textes des vidéos. / 5 to 10 dishes or services with their price; they feed the video captions.'],
+      ['produits_phares']
+    ] },
     { id: 'contenu', titre: 'Le contenu voulu / Content wanted', champs: [
       ['n_reels', 'Reels / TikTok : combien / how many', 'num'],
       ['n_stories', 'Stories : combien / how many', 'num'],
@@ -131,8 +135,20 @@
         '<label class="ferme"><input type="checkbox" name="ferme' + i + '" value="oui"> Fermé</label></div>';
     }).join('') + '</div>';
   }
+  var NB_PRODUITS = 10;
+  function produitsHtml() {
+    var h = '';
+    for (var i = 1; i <= NB_PRODUITS; i++) {
+      h += '<div class="produit"><b>' + i + '</b>' +
+        '<input type="text" name="p' + i + '_nom" placeholder="Nom / Name" aria-label="Produit ' + i + ' : nom">' +
+        '<input type="text" name="p' + i + '_prix" placeholder="Prix / Price" inputmode="decimal" aria-label="Produit ' + i + ' : prix">' +
+        '<input type="text" name="p' + i + '_desc" placeholder="En quelques mots / In a few words" aria-label="Produit ' + i + ' : description"></div>';
+    }
+    return h;
+  }
   function champHtml(f) {
     var n = f[0], lib = f[1], t = f[2], x = f[3], req = x === 'req', id = 'f-' + n;
+    if (n === 'produits_phares') return produitsHtml();
     if (n === 'sub') return '<p class="sous">' + esc(lib) + '</p>';
     if (n === 'note') return '<p class="aide">' + esc(lib) + '</p>';
     if (n === 'horaires') return horairesHtml();
@@ -213,6 +229,11 @@
         });
       } else if (n === 'plans') {
         (c.plans || []).forEach(function (p) { out.push({ l: '- ' + p.split(' / ')[0] }); });
+      } else if (n === 'produits_phares') {
+        for (var i = 1; i <= NB_PRODUITS; i++) {
+          var p = 'p' + i + '_';
+          if (c[p + 'nom']) out.push({ l: '- ' + c[p + 'nom'] + (c[p + 'prix'] ? ' — ' + c[p + 'prix'] : '') + (c[p + 'desc'] ? ' : ' + c[p + 'desc'] : '') });
+        }
       } else if (f[1] && f[2]) {
         v = c[n];
         if (n === 'famille' && v === AUTRE && c.famille_autre) v = c.famille_autre;
